@@ -1,0 +1,15 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import LegalTerms from '../../../components/LegalTerms.astro';
+import { apps } from '../../../apps';
+const app = apps.drobe;
+---
+
+<AppLayout
+  title={`Terms of Service — ${app.name}`}
+  description={`Terms of service for the ${app.name} app.`}
+  app={app.slug}
+  current="terms"
+>
+  <LegalTerms app={app} />
+</AppLayout>

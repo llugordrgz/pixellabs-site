@@ -1,0 +1,38 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} PixelLabs. All rights reserved.</p>
+    <nav>
+      <a href="/">Home</a>
+      <a href="mailto:support@pixellabs.app">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding: 2rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 1.25rem;
+  }
+  .footer-inner p {
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+  }
+</style>

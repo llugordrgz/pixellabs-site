@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { appList } from '../apps';
+---
+
+<BaseLayout title="PixelLabs — Small, beautiful apps">
+  <section class="hero container">
+    <h1>PixelLabs</h1>
+    <p>
+      A small studio building focused, beautifully crafted mobile apps.
+      Pick one below to learn more.
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="grid">
+      {appList.map((app) => (
+        <a class="card" href={`/apps/${app.slug}/`}>
+          <h3>{app.name}</h3>
+          <p>{app.tagline}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

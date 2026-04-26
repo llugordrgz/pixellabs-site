@@ -1,0 +1,18 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AppNav from '../components/AppNav.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  app: string;
+  current: 'home' | 'privacy' | 'terms' | 'support';
+}
+
+const { title, description, app, current } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} activeApp={app}>
+  <AppNav app={app} current={current} />
+  <slot />
+</BaseLayout>

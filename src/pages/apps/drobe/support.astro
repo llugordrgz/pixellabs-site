@@ -1,0 +1,40 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { apps } from '../../../apps';
+const app = apps.drobe;
+---
+
+<AppLayout
+  title={`Support — ${app.name}`}
+  description={`Get help with ${app.name}.`}
+  app={app.slug}
+  current="support"
+>
+  <article class="prose container">
+    <h1>Support</h1>
+    <p>
+      Need help with {app.name}? We're here. Email us at
+      <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
+      and we'll get back to you within two business days.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>How do I add items to my closet?</h3>
+    <p>
+      Tap the "+" button on the home screen, snap a photo, and {app.name}
+      will help you tag and categorize the item.
+    </p>
+
+    <h3>How do I cancel my subscription?</h3>
+    <p>
+      Subscriptions are managed through the App Store or Google Play. Open your
+      device's subscription settings to cancel anytime.
+    </p>
+
+    <h3>I found a bug — what now?</h3>
+    <p>
+      Please email <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
+      with a short description and, if possible, steps to reproduce. Screenshots help.
+    </p>
+  </article>
+</AppLayout>

@@ -1,0 +1,68 @@
+---
+// Renders the privacy policy template with this app's details substituted in.
+// The canonical source text lives in `src/content/legal/privacy-template.md`.
+import { COMPANY_NAME, type AppInfo } from '../apps';
+
+interface Props {
+  app: AppInfo;
+}
+const { app } = Astro.props;
+---
+
+<article class="prose container">
+  <h1>Privacy Policy — {app.name}</h1>
+  <p class="updated">Last updated: {app.legalUpdated}</p>
+
+  <p>
+    {COMPANY_NAME} ("we", "us") operates the {app.name} mobile application (the "App").
+    This page informs you of our policies regarding the collection, use, and disclosure
+    of personal data when you use our App.
+  </p>
+
+  <h2>Information We Collect</h2>
+  <ul>
+    <li><strong>Account data</strong>: email address and authentication identifiers, if you sign in.</li>
+    <li><strong>Usage data</strong>: anonymous analytics about feature use and crash diagnostics.</li>
+    <li><strong>Content you create</strong>: notes, files, and other content you save in the App.</li>
+  </ul>
+  <p>We do not sell your personal data.</p>
+
+  <h2>How We Use Information</h2>
+  <ul>
+    <li>To provide and maintain the App.</li>
+    <li>To improve features, fix bugs, and prevent abuse.</li>
+    <li>To respond to support requests.</li>
+  </ul>
+
+  <h2>Data Storage</h2>
+  <p>
+    Your content is stored on secure servers operated by our infrastructure providers.
+    You may delete your account and associated data at any time from within the App
+    or by contacting us.
+  </p>
+
+  <h2>Third-Party Services</h2>
+  <p>
+    We use trusted third-party services (such as authentication and analytics providers)
+    that may process limited data on our behalf. These providers are contractually
+    bound to protect your information.
+  </p>
+
+  <h2>Children's Privacy</h2>
+  <p>
+    The App is not directed to children under 13. We do not knowingly collect
+    personal information from children under 13.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We may update this Privacy Policy from time to time. Changes will be posted on
+    this page with an updated revision date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    If you have any questions about this Privacy Policy, contact us at
+    <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>.
+  </p>
+</article>

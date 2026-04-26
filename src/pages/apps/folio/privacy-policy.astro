@@ -1,0 +1,15 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import LegalPrivacy from '../../../components/LegalPrivacy.astro';
+import { apps } from '../../../apps';
+const app = apps.folio;
+---
+
+<AppLayout
+  title={`Privacy Policy — ${app.name}`}
+  description={`Privacy policy for the ${app.name} app.`}
+  app={app.slug}
+  current="privacy"
+>
+  <LegalPrivacy app={app} />
+</AppLayout>

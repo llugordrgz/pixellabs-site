@@ -1,0 +1,20 @@
+---
+interface Props {
+  app: string;
+  current: 'home' | 'privacy' | 'terms' | 'support';
+}
+const { app, current } = Astro.props;
+const base = `/apps/${app}`;
+const links = [
+  { key: 'home', href: `${base}/`, label: 'Overview' },
+  { key: 'support', href: `${base}/support/`, label: 'Support' },
+  { key: 'privacy', href: `${base}/privacy-policy/`, label: 'Privacy' },
+  { key: 'terms', href: `${base}/terms/`, label: 'Terms' },
+];
+---
+
+<nav class="app-nav container">
+  {links.map((l) => (
+    <a href={l.href} class:list={[{ active: current === l.key }]}>{l.label}</a>
+  ))}
+</nav>

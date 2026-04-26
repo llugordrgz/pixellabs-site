@@ -1,0 +1,35 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { apps } from '../../../apps';
+const app = apps.folio;
+---
+
+<AppLayout
+  title={`${app.name} — ${app.tagline}`}
+  description={app.description}
+  app={app.slug}
+  current="home"
+>
+  <section class="hero container">
+    <h1>{app.name}</h1>
+    <p>{app.description}</p>
+    <a class="btn" href={`mailto:${app.contactEmail}`}>Contact us</a>
+  </section>
+
+  <section class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Capture anything</h3>
+        <p>Type, sketch, paste, and snap photos — all on one canvas.</p>
+      </div>
+      <div class="card">
+        <h3>Stay organized</h3>
+        <p>Notebooks, tags, and powerful search keep your ideas in reach.</p>
+      </div>
+      <div class="card">
+        <h3>Sync everywhere</h3>
+        <p>Your notes follow you across iPhone, iPad, and Android.</p>
+      </div>
+    </div>
+  </section>
+</AppLayout>

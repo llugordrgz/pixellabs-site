@@ -1,0 +1,35 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { apps } from '../../../apps';
+const app = apps.drobe;
+---
+
+<AppLayout
+  title={`${app.name} — ${app.tagline}`}
+  description={app.description}
+  app={app.slug}
+  current="home"
+>
+  <section class="hero container">
+    <h1>{app.name}</h1>
+    <p>{app.description}</p>
+    <a class="btn" href={`mailto:${app.contactEmail}`}>Contact us</a>
+  </section>
+
+  <section class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Catalog your closet</h3>
+        <p>Snap, tag, and organize every piece you own in seconds.</p>
+      </div>
+      <div class="card">
+        <h3>Plan outfits</h3>
+        <p>Mix and match, save looks, and never repeat a day's outfit by accident.</p>
+      </div>
+      <div class="card">
+        <h3>Pack smarter</h3>
+        <p>Build packing lists for trips straight from your wardrobe.</p>
+      </div>
+    </div>
+  </section>
+</AppLayout>
