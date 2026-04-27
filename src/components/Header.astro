@@ -1,4 +1,6 @@
 ---
+import { appList } from '../apps';
+
 interface Props {
   /** When set, marks current section in nav. */
   activeApp?: string;
@@ -10,8 +12,12 @@ const { activeApp } = Astro.props;
   <div class="container header-inner">
     <a href="/" class="brand">PixelLabs</a>
     <nav>
-      <a href="/apps/folio/" class:list={[{ active: activeApp === 'folio' }]}>Folio</a>
-      <a href="/apps/drobe/" class:list={[{ active: activeApp === 'drobe' }]}>Drobe</a>
+      <a href="/#apps">Apps</a>
+      {appList.map((app) => (
+        <a href={`/apps/${app.slug}/`} class:list={[{ active: activeApp === app.slug }]}>
+          {app.name}
+        </a>
+      ))}
     </nav>
   </div>
 </header>
@@ -19,7 +25,7 @@ const { activeApp } = Astro.props;
 <style>
   .site-header {
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    background: color-mix(in srgb, var(--bg), transparent 12%);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -33,7 +39,7 @@ const { activeApp } = Astro.props;
   }
   .brand {
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     font-size: 1.1rem;
   }
   nav {
@@ -47,5 +53,20 @@ const { activeApp } = Astro.props;
   nav a:hover,
   nav a.active {
     color: var(--fg);
+  }
+
+  @media (max-width: 560px) {
+    .header-inner {
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-direction: column;
+    }
+
+    nav {
+      width: 100%;
+      gap: 0.85rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+    }
   }
 </style>

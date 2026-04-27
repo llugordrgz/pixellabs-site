@@ -3,23 +3,85 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { appList } from '../apps';
 ---
 
-<BaseLayout title="PixelLabs — Small, beautiful apps">
-  <section class="hero container">
-    <h1>PixelLabs</h1>
+<BaseLayout
+  title="PixelLabs | Pixel-perfect mobile apps"
+  description="PixelLabs is an independent mobile app studio building polished, focused products with careful interaction design."
+>
+  <section class="home-hero">
+    <div class="container hero-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent mobile app studio</p>
+        <h1>Mobile apps shaped with care, clarity, and polish.</h1>
+        <p>
+          PixelLabs builds focused products for real daily workflows. Every app
+          is designed around clear utility, calm interfaces, and the details
+          that make mobile software feel precise.
+        </p>
+        <div class="hero-actions" aria-label="Primary links">
+          <a class="btn" href="#apps">Explore apps</a>
+          <a class="btn secondary" href="mailto:support@pixellabs.app">Contact support</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="PixelLabs app previews">
+        {appList.map((app) => (
+          <a class="preview-tile" href={`/apps/${app.slug}/`} style={`--tile-accent: ${app.accent}`}>
+            <img class="preview-icon" src={app.icon} alt={`${app.name} app icon`} loading="eager" />
+            <div>
+              <strong>{app.name}</strong>
+              <span>{app.status}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container intro-band" aria-label="Site purpose">
+    <div>
+      <span class="metric">2</span>
+      <p>products in active development across notes and wardrobe planning</p>
+    </div>
+    <div>
+      <span class="metric">1</span>
+      <p>standard across the studio: useful, refined, and easy to trust</p>
+    </div>
+    <div>
+      <span class="metric">+</span>
+      <p>a catalog designed to grow without losing product quality</p>
+    </div>
+  </section>
+
+  <section class="container section-head" id="apps">
+    <p class="eyebrow">Current apps</p>
+    <h2>A focused catalog, built with room to grow.</h2>
     <p>
-      A small studio building focused, beautifully crafted mobile apps.
-      Pick one below to learn more.
+      The first PixelLabs apps focus on personal systems: capturing knowledge,
+      organizing what you own, and making everyday decisions feel lighter.
     </p>
   </section>
 
   <section class="container">
-    <div class="grid">
+    <div class="app-grid">
       {appList.map((app) => (
-        <a class="card" href={`/apps/${app.slug}/`}>
-          <h3>{app.name}</h3>
-          <p>{app.tagline}</p>
+        <a class="app-card" href={`/apps/${app.slug}/`} style={`--app-accent: ${app.accent}`}>
+          <div class="app-card-media">
+            <img class="app-icon" src={app.icon} alt={`${app.name} app icon`} loading="lazy" />
+            <img class="app-shot" src={app.heroImage} alt={`${app.name} app preview`} loading="lazy" />
+          </div>
+          <div class="app-card-body">
+            <div class="app-card-title">
+              <h3>{app.name}</h3>
+              <span>{app.status}</span>
+            </div>
+            <p>{app.tagline}</p>
+            <ul>
+              {app.features.slice(0, 3).map((feature) => <li>{feature}</li>)}
+            </ul>
+            <span class="text-link">Open app page</span>
+          </div>
         </a>
       ))}
     </div>
   </section>
+
 </BaseLayout>

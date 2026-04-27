@@ -6,35 +6,38 @@ const app = apps.drobe;
 
 <AppLayout
   title={`Support — ${app.name}`}
-  description={`Get help with ${app.name}.`}
+  description={`Support resources and contact information for ${app.name}.`}
   app={app.slug}
   current="support"
 >
   <article class="prose container">
-    <h1>Support</h1>
+    <h1>{app.name} Support</h1>
     <p>
-      Need help with {app.name}? We're here. Email us at
+      For help with {app.name}, email
       <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
-      and we'll get back to you within two business days.
+      with a short description of the issue. We aim to respond within two
+      business days.
     </p>
 
     <h2>Frequently asked questions</h2>
-    <h3>How do I add items to my closet?</h3>
+    <h3>What is Drobe built for?</h3>
     <p>
-      Tap the "+" button on the home screen, snap a photo, and {app.name}
-      will help you tag and categorize the item.
+      Drobe is being built to help you catalog clothing, plan outfits, organize
+      wardrobe details, and prepare looks for days, events, or trips.
     </p>
 
-    <h3>How do I cancel my subscription?</h3>
+    <h3>Does Drobe replace my closet inventory system?</h3>
     <p>
-      Subscriptions are managed through the App Store or Google Play. Open your
-      device's subscription settings to cancel anytime.
+      Drobe is designed as a personal wardrobe companion. It helps you keep a
+      useful record of what you own, but you remain responsible for reviewing
+      and maintaining your item details.
     </p>
 
-    <h3>I found a bug — what now?</h3>
+    <h3>How do I report a problem?</h3>
     <p>
       Please email <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
-      with a short description and, if possible, steps to reproduce. Screenshots help.
+      with your device model, app version, a short description, and any steps
+      needed to reproduce the issue. Screenshots are helpful when available.
     </p>
   </article>
 </AppLayout>

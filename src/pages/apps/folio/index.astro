@@ -10,25 +10,38 @@ const app = apps.folio;
   app={app.slug}
   current="home"
 >
-  <section class="hero container">
-    <h1>{app.name}</h1>
-    <p>{app.description}</p>
-    <a class="btn" href={`mailto:${app.contactEmail}`}>Contact us</a>
+  <section class="app-hero container" style={`--app-accent: ${app.accent}`}>
+    <div>
+      <img class="app-hero-icon" src={app.icon} alt={`${app.name} app icon`} />
+      <p class="eyebrow">{app.status}</p>
+      <h1>{app.name}</h1>
+      <p>{app.description}</p>
+      <div class="hero-actions">
+        <a class="btn" href={`mailto:${app.contactEmail}`}>Email support</a>
+        <a class="btn secondary" href={`/apps/${app.slug}/privacy-policy/`}>Privacy Policy</a>
+      </div>
+    </div>
+    <img class="app-hero-image" src={app.heroImage} alt={`${app.name} preview`} />
+  </section>
+
+  <section class="container section-head compact">
+    <p class="eyebrow">Product focus</p>
+    <h2>{app.audience}</h2>
   </section>
 
   <section class="container">
-    <div class="grid">
+    <div class="feature-grid">
       <div class="card">
-        <h3>Capture anything</h3>
-        <p>Type, sketch, paste, and snap photos — all on one canvas.</p>
+        <h3>Capture the full context</h3>
+        <p>Combine notes, sketches, scans, images, and recordings without splitting your work across tools.</p>
       </div>
       <div class="card">
-        <h3>Stay organized</h3>
-        <p>Notebooks, tags, and powerful search keep your ideas in reach.</p>
+        <h3>Keep notebooks structured</h3>
+        <p>Organize pages around subjects, ideas, and projects so the material is easy to revisit later.</p>
       </div>
       <div class="card">
-        <h3>Sync everywhere</h3>
-        <p>Your notes follow you across iPhone, iPad, and Android.</p>
+        <h3>Move from capture to review</h3>
+        <p>Study-focused tools are being shaped around summaries, handwriting recognition, and useful exports.</p>
       </div>
     </div>
   </section>

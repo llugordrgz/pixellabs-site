@@ -1,15 +1,16 @@
-# Terms of Service — {{APP_NAME}}
+# Terms & Conditions — {{APP_NAME}}
 
 _Last updated: {{UPDATED}}_
 
-These Terms of Service ("Terms") govern your use of the {{APP_NAME}} mobile
+These Terms & Conditions ("Terms") govern your use of the {{APP_NAME}} mobile
 application (the "App") provided by {{COMPANY_NAME}} ("we", "us"). By using
 the App, you agree to these Terms.
 
 ## Use of the App
 
 You agree to use the App only for lawful purposes and in accordance with these
-Terms. You are responsible for any content you create or share through the App.
+Terms. You are responsible for the content you create, upload, store, or share
+through the App.
 
 ## Accounts
 
@@ -19,19 +20,20 @@ and for any activity that occurs under your account.
 ## Subscriptions and Purchases
 
 Some features may require a paid subscription or in-app purchase. Subscriptions
-auto-renew until cancelled through the platform store (Apple App Store or
-Google Play). Refunds are governed by the applicable platform's policies.
+and purchases are managed through the applicable platform store, such as the
+Apple App Store or Google Play. Refunds are governed by the applicable
+platform's policies.
 
 ## Intellectual Property
 
-The App and its content (excluding your user content) are owned by
+The App and its content, excluding your own user content, are owned by
 {{COMPANY_NAME}} and protected by intellectual property laws. You may not copy,
 modify, or distribute the App without permission.
 
 ## Disclaimer
 
 The App is provided "as is" without warranties of any kind. We do not warrant
-that the App will be uninterrupted or error-free.
+that the App will be uninterrupted, error-free, or suitable for every use case.
 
 ## Limitation of Liability
 

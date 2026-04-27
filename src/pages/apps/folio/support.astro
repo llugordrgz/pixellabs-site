@@ -6,35 +6,38 @@ const app = apps.folio;
 
 <AppLayout
   title={`Support — ${app.name}`}
-  description={`Get help with ${app.name}.`}
+  description={`Support resources and contact information for ${app.name}.`}
   app={app.slug}
   current="support"
 >
   <article class="prose container">
-    <h1>Support</h1>
+    <h1>{app.name} Support</h1>
     <p>
-      Need help with {app.name}? We're here. Email us at
+      For help with {app.name}, email
       <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
-      and we'll get back to you within two business days.
+      with a short description of the issue. We aim to respond within two
+      business days.
     </p>
 
     <h2>Frequently asked questions</h2>
-    <h3>How do I back up my data?</h3>
+    <h3>What is Folio built for?</h3>
     <p>
-      {app.name} automatically syncs your content to your account. You can also
-      export from Settings → Backup.
+      Folio is being built for notes, sketches, scans, recordings, PDF workflows,
+      and study-focused review tools in one organized workspace.
     </p>
 
-    <h3>How do I cancel my subscription?</h3>
+    <h3>How is my content handled?</h3>
     <p>
-      Subscriptions are managed through the App Store or Google Play. Open your
-      device's subscription settings to cancel anytime.
+      Content handling depends on the features you use, such as account sync,
+      export, or AI-assisted tools. The current Privacy Policy explains the data
+      categories Folio may process.
     </p>
 
-    <h3>I found a bug — what now?</h3>
+    <h3>How do I report a problem?</h3>
     <p>
       Please email <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>
-      with a short description and, if possible, steps to reproduce. Screenshots help.
+      with your device model, app version, a short description, and any steps
+      needed to reproduce the issue. Screenshots are helpful when available.
     </p>
   </article>
 </AppLayout>

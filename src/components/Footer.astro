@@ -1,12 +1,18 @@
 ---
+import { appList } from '../apps';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} PixelLabs. All rights reserved.</p>
+    <div>
+      <p>© {year} PixelLabs. All rights reserved.</p>
+      <p class="footer-note">Independent mobile apps, designed with care.</p>
+    </div>
     <nav>
       <a href="/">Home</a>
+      {appList.map((app) => <a href={`/apps/${app.slug}/privacy-policy/`}>{app.name} Privacy</a>)}
       <a href="mailto:support@pixellabs.app">Contact</a>
     </nav>
   </div>
@@ -31,8 +37,13 @@ const year = new Date().getFullYear();
   .footer-inner p {
     margin: 0;
   }
+  .footer-note {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
   nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
   }
 </style>

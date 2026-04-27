@@ -10,25 +10,38 @@ const app = apps.drobe;
   app={app.slug}
   current="home"
 >
-  <section class="hero container">
-    <h1>{app.name}</h1>
-    <p>{app.description}</p>
-    <a class="btn" href={`mailto:${app.contactEmail}`}>Contact us</a>
+  <section class="app-hero container" style={`--app-accent: ${app.accent}`}>
+    <div>
+      <img class="app-hero-icon" src={app.icon} alt={`${app.name} app icon`} />
+      <p class="eyebrow">{app.status}</p>
+      <h1>{app.name}</h1>
+      <p>{app.description}</p>
+      <div class="hero-actions">
+        <a class="btn" href={`mailto:${app.contactEmail}`}>Email support</a>
+        <a class="btn secondary" href={`/apps/${app.slug}/privacy-policy/`}>Privacy Policy</a>
+      </div>
+    </div>
+    <img class="app-hero-image tall" src={app.heroImage} alt={`${app.name} preview`} />
+  </section>
+
+  <section class="container section-head compact">
+    <p class="eyebrow">Product focus</p>
+    <h2>{app.audience}</h2>
   </section>
 
   <section class="container">
-    <div class="grid">
+    <div class="feature-grid">
       <div class="card">
-        <h3>Catalog your closet</h3>
-        <p>Snap, tag, and organize every piece you own in seconds.</p>
+        <h3>Build a visual wardrobe</h3>
+        <p>Add pieces with photos, categories, colors, and details so your closet becomes easier to search.</p>
       </div>
       <div class="card">
-        <h3>Plan outfits</h3>
-        <p>Mix and match, save looks, and never repeat a day's outfit by accident.</p>
+        <h3>Plan with what you own</h3>
+        <p>Create outfits from real items in your closet instead of guessing what will work later.</p>
       </div>
       <div class="card">
-        <h3>Pack smarter</h3>
-        <p>Build packing lists for trips straight from your wardrobe.</p>
+        <h3>Prepare with less friction</h3>
+        <p>Use wardrobe and outfit context to make calendar planning and packing decisions more deliberate.</p>
       </div>
     </div>
   </section>
