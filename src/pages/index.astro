@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { appList } from '../apps';
+
+const productCount = appList.length;
 ---
 
 <BaseLayout
@@ -38,8 +40,8 @@ import { appList } from '../apps';
 
   <section class="container intro-band" aria-label="Site purpose">
     <div>
-      <span class="metric">2</span>
-      <p>products in active development across notes and wardrobe planning</p>
+      <span class="metric">{productCount}</span>
+      <p>product in active development across notes, documents, and study workflows</p>
     </div>
     <div>
       <span class="metric">1</span>
@@ -52,11 +54,11 @@ import { appList } from '../apps';
   </section>
 
   <section class="container section-head" id="apps">
-    <p class="eyebrow">Current apps</p>
+    <p class="eyebrow">Current app</p>
     <h2>A focused catalog, built with room to grow.</h2>
     <p>
-      The first PixelLabs apps focus on personal systems: capturing knowledge,
-      organizing what you own, and making everyday decisions feel lighter.
+      The first PixelLabs app focuses on personal knowledge: capturing notes,
+      organizing documents, and making study workflows feel lighter.
     </p>
   </section>
 

@@ -16,6 +16,7 @@ export interface AppInfo {
   contactEmail: string;
   /** ISO date string (YYYY-MM-DD) of the most recent legal update. */
   legalUpdated: string;
+  showInCatalog?: boolean;
 }
 
 export const COMPANY_NAME = 'PixelLabs';
@@ -51,7 +52,8 @@ export const apps: Record<string, AppInfo> = {
     features: ['Wardrobe catalog', 'Outfit planning', 'Calendar planning', 'Packing support'],
     contactEmail: 'support@pixellabs.app',
     legalUpdated: '2026-01-01',
+    showInCatalog: false,
   },
 };
 
-export const appList = Object.values(apps);
+export const appList = Object.values(apps).filter((app) => app.showInCatalog !== false);
